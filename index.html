@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131711">
+  <meta name="description" content="Meet Terminal9: a Debian terminal emulator by 0hex01 with split panes, precise Bash history suggestions and drag-and-drop paths.">
+  <title>Terminal9 / A terminal for Debian</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a href="#top" class="wordmark"><b aria-hidden="true"> &gt;_ </b> Terminal9</a>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/0hex01/terminal9_2.1">GitHub &#8599;</a></nav>
+  </header>
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="headline">
+      <div class="pitch">
+        <p class="label"><i></i> RELEASE 2.1 &nbsp;/&nbsp; DEBIAN AMD64</p>
+        <h1 id="headline">Terminal<span>9</span></h1>
+        <h2>Less retyping.<br>More terminal.</h2>
+        <p>A Debian terminal emulator by <strong>0hex01</strong>. Pick up a command where you left off, drop a file path exactly where you need it, and keep a second shell in sight.</p>
+        <div class="actions"><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9_2.1_amd64.deb"><span aria-hidden="true">&#8595;</span> Download .deb</a><a class="quiet" href="#install">Install with APT &#8594;</a></div>
+      </div>
+      <figure class="console">
+        <div class="bar"><span class="lamps" aria-hidden="true">&#9679; &#9679; &#9679;</span><span>TERMINAL9 : SESSION 01</span><span>~/</span></div>
+        <div class="screen"><span class="hud">FIG. 09 / SHELL</span><img src="0hex01.png" width="1024" height="853" alt="0hex01 creator logo"><span class="coords">0HEX01 LAB</span></div>
+        <figcaption><span class="prompt">~ $</span> sudo apt <span class="ghost">install terminal9</span><small>HISTORY PREVIEW</small></figcaption>
+      </figure>
+    </section>
+    <section id="features" class="feature-band">
+      <div class="wrap">
+        <p class="label">01 &nbsp;/&nbsp; WORKFLOW</p>
+        <h2>Why switch?</h2>
+        <div class="features">
+          <article><kbd>&#8594;</kbd><h3>Recall just enough.</h3><p>Instead of recalling a whole Bash history entry and deleting its tail, accept a gray suggestion one character at a time with Right Arrow.</p></article>
+          <article><kbd>DROP</kbd><h3>Skip the path dance.</h3><p>Drop a file or folder at the command cursor. Terminal9 quotes the path for you, even when it contains spaces. Nothing runs until you press Enter.</p></article>
+          <article><kbd>CTRL + SHIFT + O</kbd><h3>Keep both shells in view.</h3><p>Split a pane to run a build beside its logs. Switch focus with Alt+Arrow instead of juggling overlapping windows.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="install wrap">
+      <div class="aside"><p class="label"><i></i> 02 &nbsp;/&nbsp; INSTALLATION</p><h2>Get Terminal9.</h2><p>Choose the standalone Debian package for a one-off install, or add the signed <strong>stable</strong> source to receive updates through APT.</p><a class="quiet" href="https://github.com/0hex01/0hex01-apt-repo">Inspect the repository &#8599;</a></div>
+      <div class="steps">
+        <article><p class="label">DIRECT DOWNLOAD</p><h3>Install the downloaded file</h3><p>After downloading the <a href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9_2.1_amd64.deb">amd64 installer</a>, run this in the folder containing it.</p><pre><code>sudo apt install ./terminal9_2.1_amd64.deb</code></pre></article>
+        <article><p class="label">STABLE SOURCE &nbsp;/&nbsp; 01</p><h3>Add the repository key</h3><p>On Debian with <code>curl</code> and <code>sudo</code>, save the public key to a dedicated keyring.</p>
+          <pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://0hex01.github.io/0hex01-apt-repo/0hex01.gpg \
+  -o /etc/apt/keyrings/0hex01.gpg
+sudo chmod 0644 /etc/apt/keyrings/0hex01.gpg</code></pre></article>
+        <article><p class="label">STABLE SOURCE &nbsp;/&nbsp; 02</p><h3>Register stable in your sources list</h3><p>This writes a separate source file under <code>/etc/apt/sources.list.d/</code>. It does not edit Debian's own sources or enable unstable. Skip this step if this stable repository is already configured.</p>
+          <pre><code>printf '%s %s\n' \
+  'deb [arch=amd64 signed-by=/etc/apt/keyrings/0hex01.gpg]' \
+  'https://0hex01.github.io/0hex01-apt-repo stable main' \
+  | sudo tee /etc/apt/sources.list.d/0hex01.list &gt;/dev/null</code></pre></article>
+        <article><p class="label">STABLE SOURCE &nbsp;/&nbsp; 03</p><h3>Refresh, install, launch.</h3>
+          <pre><code>sudo apt update &amp;&amp; sudo apt install terminal9
+terminal9</code></pre></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Terminal9 &nbsp;/&nbsp; Created by 0hex01</span><a href="#top">Back to top &#8593;</a></footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
