@@ -1,49 +1,323 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131711">
-  <meta name="description" content="Meet Terminal9: a Debian terminal emulator by 0hex01 with split panes, precise Bash history suggestions and drag-and-drop paths.">
+  <meta name="description" content="Terminal9 3.9.35 is a Debian terminal with per-pane network approval, encrypted history, disposable RAM sessions, headless encrypted Debian VMs, and extensible plugins.">
   <title>Terminal9 / A terminal for Debian</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="index_files/style_hjO3.css">
+  <script defer="defer" src="index_files/site_hjO3.js"></script>
 </head>
 <body>
   <header class="mast wrap">
     <a href="#top" class="wordmark"><b aria-hidden="true"> &gt;_ </b> Terminal9</a>
-    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/0hex01/terminal9_2.1">GitHub &#8599;</a></nav>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#plugins">Plugins</a><a href="https://terminal9.neocities.org/clientweb.html">CLIentWeb</a><a href="https://terminal9.neocities.org/abi.html">Create a plugin</a><a href="#install">Install</a><a href="https://github.com/0hex01/terminal9-3.9.35">Source repo (public) ↗</a></nav>
   </header>
   <main id="top">
     <section class="intro wrap" aria-labelledby="headline">
       <div class="pitch">
-        <p class="label"><i></i> RELEASE 2.1 &nbsp;/&nbsp; DEBIAN AMD64</p>
+        <p class="label"><i></i> DEBIAN AMD64</p>
         <h1 id="headline">Terminal<span>9</span></h1>
-        <h2>Less retyping.<br>More terminal.</h2>
-        <p>A Debian terminal emulator by <strong>0hex01</strong>. Pick up a command where you left off, drop a file path exactly where you need it, and keep a second shell in sight.</p>
-        <div class="actions"><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9_2.1_amd64.deb"><span aria-hidden="true">&#8595;</span> Download .deb</a><a class="quiet" href="#install">Install with APT &#8594;</a></div>
+        <p><a class="quiet" href="https://discord.gg/dGdP4sAu2" target="_blank" rel="noopener noreferrer">Connect on Discord ↗</a></p>
+        <h2>More terminal.</h2>
+        <p>Terminal9 3.9.35 is a Debian terminal emulator by <strong>0hex01</strong>, built for testing and creating. Every pane can run behind its own network gate — approve or deny outbound connections per pane — so untrusted scripts, installers, and binaries run inside disposable environments instead of on your real system: the offline <code>9sandbox</code> bubblewrap jail, a RAM-only <code>9ram</code> session that vanishes on exit, or a full headless or desktop VM via <code>9vm</code>/<code>9vm-kodachi</code> with LUKS-encrypted saved workspaces. 9Lab inspects scripts and packages before you run them, ClientWeb gives each pane its own sandboxed browser, and signed sessions (<code>9signed-on</code>) let you grant extra trust deliberately rather than by default. For creating, terminal9 offers two ways to build plugins — a single-file Bash API and a native GTK ABI that can render inside a pane or take over the entire window — distributed as <code>.bash</code> files, debs, npm packages, or compiled <code>.so</code> modules, and managed with <code>plugin</code>, <code>adopt plugins</code>, and <code>delete plugins</code>.</p>
+        <p>Now compatible with <a href="https://kodachi.cloud/">Kodachi Linux</a>.</p>
+        <p><strong>Customizable keyboard shortcuts.</strong> Open <strong>Help → Keyboard Shortcuts</strong> to assign key combinations that fit your workflow. Changes take effect as soon as you save.</p>
+        <p><strong>Plugin installation.</strong> Extend Terminal9 with <a href="#plugins">prebuilt plugins</a> or build your own with <a href="abi.html">ABI V1</a>, the versioned interface for native GTK plugins. Plugin menus are built into Terminal9. When you close a plugin window, focus returns to the pane that opened it.</p>
+        <p><strong>9Help.</strong> Run <code>9help</code> to see Terminal9 commands and your current shortcuts. Installed plugins that support 9Help automatically add their command references when active in the pane.</p>
+        <pre><code># Adds the 0hex01 repo: signing key, stable source, apt update.
+curl -fsSL https://0hex01.github.io/0hex01-apt-repo/install.sh | sudo bash
+sudo apt install terminal9
+apt search 0hex01   # find terminal9 and the plugin packages</code></pre>
+        <p class="or-divider">or</p>
+        <div class="actions"><div class="download-group"><a class="cta" href="https://drive.proton.me/urls/H4PBJPZ1C8#7sP0WgR3yzdZ"><span aria-hidden="true">↓</span> Download Terminal9 (.deb)</a><p class="file-hash">SHA-256: <code>2e51cfe10ce6a56fa5072006d8365f5d55855465522af21ecb86b73de4b473ad</code></p></div><a class="quiet" href="#install">Install with APT →</a></div>
       </div>
       <figure class="console">
-        <div class="bar"><span class="lamps" aria-hidden="true">&#9679; &#9679; &#9679;</span><span>TERMINAL9 : SESSION 01</span><span>~/</span></div>
-        <div class="screen"><span class="hud">FIG. 09 / SHELL</span><img src="0hex01.png" width="1024" height="853" alt="0hex01 creator logo"><span class="coords">0HEX01 LAB</span></div>
+        <div class="bar"><span class="lamps" aria-hidden="true">● ● ●</span><span>TERMINAL9 : SESSION 01</span><span>~/</span></div>
+        <div class="screen"><span class="hud">FIG. 09 / SHELL</span><img src="index_files/new_round_logo.png" srcset="index_files/new_round_logo-512.png 512w, index_files/new_round_logo.png 1254w" sizes="(max-width:640px) 220px, 260px" width="1254" height="1254" alt="Terminal9 logo"><span class="coords">0HEX01 LAB</span></div>
         <figcaption><span class="prompt">~ $</span> sudo apt <span class="ghost">install terminal9</span><small>HISTORY PREVIEW</small></figcaption>
       </figure>
+    </section>
+    <section class="donate wrap" aria-labelledby="donate-title">
+      <div>
+        <p class="label"><i></i> 03 &nbsp;/&nbsp; SUPPORT</p>
+        <h2 id="donate-title">Enjoy Terminal9? Please donate.</h2>
+        <p>If Terminal9 is useful to you, a Bitcoin donation helps support its continued development.</p>
+      </div>
+      <div class="donate-options">
+        <div class="donate-wallet">
+          <span class="label">BITCOIN &nbsp;/&nbsp; BTC</span>
+          <code>bc1q86e50prkssukfw5vdx9zeaj0pl6pwvgmkz7tka</code>
+        </div>
+        <a class="donate-paypal" href="https://www.paypal.com/ncp/payment/NNH3KJNT4Q7BA" target="_blank" rel="noopener noreferrer">Donate with PayPal ↗</a>
+      </div>
     </section>
     <section id="features" class="feature-band">
       <div class="wrap">
         <p class="label">01 &nbsp;/&nbsp; WORKFLOW</p>
         <h2>Why switch?</h2>
         <div class="features">
-          <article><kbd>&#8594;</kbd><h3>Recall just enough.</h3><p>Instead of recalling a whole Bash history entry and deleting its tail, accept a gray suggestion one character at a time with Right Arrow.</p></article>
-          <article><kbd>DROP</kbd><h3>Skip the path dance.</h3><p>Drop a file or folder at the command cursor. Terminal9 quotes the path for you, even when it contains spaces. Nothing runs until you press Enter.</p></article>
-          <article><kbd>CTRL + SHIFT + O</kbd><h3>Keep both shells in view.</h3><p>Split a pane to run a build beside its logs. Switch focus with Alt+Arrow instead of juggling overlapping windows.</p></article>
+          <article><p class="label">PANE-SCOPED NETWORK APPROVAL</p><h3>Approve destination by destination</h3><p>Each
+ shell runs in its own Linux network namespace. New outbound 
+destinations are paused until you approve or decline. Prompts show 
+protocol, numeric IP, port (TCP/UDP), and pane ID. Approval applies only
+ to that destination in that pane and is revoked when the pane closes. 
+On by default; toggle it per pane with <code>terminal9-networkctl enable</code>, <code>terminal9-networkctl disable</code>, or check with <code>terminal9-networkctl status</code>.</p></article>
+          <article><p class="label">SANDBOXED PANE</p><h3>Run risky work in isolation</h3><p><code>9sandbox</code> replaces the current pane with a sandboxed shell so untrusted commands run in an isolated environment. Files in <code>/work</code>, <code>/work/share</code>, <code>/usr/local</code>, <code>/opt</code> and <code>/srv</code> persist on disk. Save it with <code>9save</code>, reopen it later with <code>9open</code>, or remove saved workspaces with <code>9delete</code>. Sandbox networking starts off by default; <code>9sandbox-net on</code> requests access through fresh sudo authentication.</p></article>
+          <article><p class="label">ENCRYPTED HISTORY HARDENING</p><h3>Secure-by-default history vault</h3><p>Authenticated panes store history in <code>$XDG_STATE_HOME/terminal9/history.enc</code>
+ using AES-256-GCM with atomic writes and file locking. Keys live in a 
+root-only directory and rotate every 90 days. Each pane requires fresh 
+authentication to unlock the vault.</p></article>
+          <article><p class="label">MEMORY-ONLY SESSION</p><h3>Memory-only session</h3><p>Press
+ Esc at the history unlock prompt to start a memory-only session. Safe 
+entries from the legacy Bash history file are loaded into the shell's 
+RAM, but that source file stays unchanged and the encrypted vault 
+remains locked. Commands entered afterward stay in the pane's in-memory 
+history and are not saved. This does not make the whole terminal 
+RAM-only: commands can still change files or make network requests 
+normally.</p></article>
+          <article><p class="label">RAM SESSION</p><h3>Run a disposable Terminal9 window</h3><p><code>9ram</code>
+ restarts the current window in a RAM-backed session. Its writable home,
+ configuration, cache, state, and package/system layers live in 
+temporary memory storage; the host filesystem is exposed read-only. <code>sudo apt install</code>
+ works inside the session, and those installed programs and filesystem 
+changes are discarded when you exit. This is RAM-backed storage, not a 
+guarantee that data never reaches disk: Linux may swap tmpfs pages. 
+Networking is on by default, so network and desktop-service effects can 
+persist. Type <code>exit</code> to close the RAM window and reopen regular Terminal9.</p></article>
+          <article><p class="label">HISTORY CONTROL</p><h3>Browse, migrate, or clear with <code>9history</code></h3><p>Review a unified list labeled <code>[legacy]</code> and <code>[encrypted]</code>, mark individual entries for deletion, and explicitly migrate remaining legacy entries into the vault. Press <code>c</code> then <code>y</code>
+ to clear all saved and legacy history. Up/Down annotations use the same
+ 1-based entry positions as the list; open a fresh pane after persistent
+ edits.</p></article>
+          <article><p class="label">SECRET FILTERING</p><h3>Reduce accidental secret persistence</h3><p>Commands
+ that look like secrets (API keys, tokens, password assignments, bearer 
+auth headers, private key blocks) still execute but are not saved to 
+encrypted history or kept in the authenticated pane's recall list.</p></article>
+          <article><p class="label">TRUSTED BASH PLUGINS</p><h3>Extend interactive panes</h3><p>Load Bash plugins from bundled, build-tree, optional, or per-user directories. Run <code>plugin /path/to/file.bash</code> to save a persistent copy and load it in the current pane; <code>list plugins</code> and <code>delete plugins</code> manage user plugins. Plugins execute with the pane's permissions, so use only trusted scripts.</p></article>
+          <article><p class="label">NATIVE WINDOW PLUGINS</p><h3>Let plugins take over the workspace</h3><p>The
+ versioned GTK ABI lets trusted plugins provide full-window content 
+while Terminal9 retains its titlebar and window controls. Native modules
+ can load from system, build-tree, optional, or user plugin directories;
+ the existing Bash plugin API remains supported. Plugins can add menu 
+actions and accelerators, and closing a takeover returns control to the 
+parent Terminal9 pane.</p><p>Build your own seamless Terminal9 plugins with the documented ABI. <a href="https://terminal9.neocities.org/abi.html">Read the Native Plugin ABI definition and guide ↗</a> Submit your plugin to <a href="mailto:0hex01@primarymail.org">0hex01@primarymail.org</a> to have it listed here.</p></article>
+          <article><p class="label">ENCRYPTED DEBIAN VM</p><h3>Save or pause a guest</h3><p><code>9vm</code> runs Debian 13 with a serial console and QEMU NAT; <code>9vm-gui</code> boots a full XFCE desktop in a QEMU window with Terminal9 preinstalled. Save a VM with <code>9save</code>, reopen it with <code>9vmopen</code>, and pause one with <code>9vmpause</code> (or <code>9pause</code>) — unsaved VMs get a naming dialog first.
+ Disk overlays and paused RAM/device state are encrypted with a 
+host-managed key released through sudo; losing the key makes saved VM 
+data unrecoverable. The guest does not mount host folders or displays.</p></article>
+          <article><kbd>→</kbd><h3>Recall just enough.</h3><p>Instead of
+ recalling a whole Bash history entry and deleting its tail, accept a 
+gray suggestion one character at a time with Right Arrow.</p></article>
+          <article><kbd>DROP</kbd><h3>Skip the path dance.</h3><p>Drop a
+ file or folder at the command cursor. Terminal9 quotes the path for 
+you, even when it contains spaces. Nothing runs until you press Enter.</p></article>
+          <article><kbd>Ctrl+Shift+O</kbd><h3>Split a pane.</h3><p>Press
+ Ctrl+Shift+O for two shells side by side (left/right), or Ctrl+Shift+E 
+to stack them top/bottom. Run a build in one and watch its logs in the 
+other. Use Alt and an arrow key to move to the neighboring pane. Type <code>exit</code> at its shell prompt to close it.</p></article>
+          <article><kbd>Ctrl+Shift+P</kbd><h3>Customize your terminal.</h3><p>Open Preferences with Ctrl+Shift+P to change the text color, background color or transparency across panes. Select <strong>Choose picture…</strong> to use a background image, or <strong>No picture</strong> to remove it. For larger or smaller text in the active pane, use Ctrl+Plus or Ctrl+Minus. Ctrl+0 resets the zoom.</p></article>
+          <article><kbd>F12</kbd><h3>Roll up the window.</h3><p>With 
+Terminal9 focused, press F12 to hide the panes and leave just the title 
+bar on screen. Your commands keep running. Press F12 again to restore 
+the window and pick up where you left off.</p></article>
         </div>
       </div>
     </section>
-    <section id="install" class="install wrap">
-      <div class="aside"><p class="label"><i></i> 02 &nbsp;/&nbsp; INSTALLATION</p><h2>Get Terminal9.</h2><p>Choose the standalone Debian package for a one-off install, or add the signed <strong>stable</strong> source to receive updates through APT.</p><a class="quiet" href="https://github.com/0hex01/0hex01-apt-repo">Inspect the repository &#8599;</a></div>
+    <section id="preview" class="preview wrap" aria-labelledby="preview-title">
+      <div class="preview-head">
+        <div>
+          <p class="label"><i></i> PRODUCT PREVIEW &nbsp;/&nbsp; TERMINAL9 3.9.35</p>
+          <h2 id="preview-title">Terminal9 in action.</h2>
+        </div>
+        <p>On startup, Terminal9 prompts you to unlock encrypted command history or start a memory-only session.</p>
+      </div>
+      <figure class="preview-shot">
+        <img src="index_files/terminal9-history-unlock_hjO3.png" srcset="index_files/terminal9-history-unlock_hjO3-480.png 480w, index_files/terminal9-history-unlock_hjO3.png 902w" sizes="(max-width:640px) 100vw, 902px" width="902" height="599" alt="Terminal9 showing its encrypted history unlock prompt over a green terminal background with the Terminal9 logo.">
+        <figcaption>History unlock prompt and Terminal9 session preview.</figcaption>
+      </figure>
+    </section>
+    <section class="install wrap" aria-labelledby="security-network">
+      <div class="aside">
+        <p class="label"><i></i> 01B &nbsp;/&nbsp; SECURITY + NETWORK</p>
+        <h2 id="security-network">Security foundations (2.8.1–3.9).</h2>
+        <p>through 3.9, Terminal9 combines pane-scoped network 
+approval, encrypted history, disposable RAM sessions, and encrypted 
+headless Debian VMs with trusted Bash and native GTK plugins. Version 
+2.8.8 adds confirmed plugin-update reloading and manifest-based cleanup 
+with unsafe-path rejection. Version 2.8.11 fixes history sync for 
+multi-line pastes and asks for confirmation before running a 
+secret-looking command. Version 2.8.17 lets a plugin 
+declare its pane's posture — an explicit gate off, or a private pane 
+that stays out of the broker log — and private panes propagate to the 
+windows and panes spawned inside them. Plugin panes open gated like 
+regular panes unless the plugin opts out. Also in 2.8.18: every pane 
+header shows its broker pane id (<code>pane-00000001</code>) once the shell lands in its cgroup, 
+and the window title mirrors the focused pane — the same id the approval 
+prompts quote. Plugin windows carry it in their title bars too. Version 
+3.1 adds desktop guests (<code>9vm-gui</code>) with Terminal9 
+preinstalled inside, a <code>9pause</code> alias, a name-first pause 
+dialog for unsaved VMs, full <code>9*</code> command parity inside guest 
+shells, and network approvals deferred while a pane's history-unlock 
+password prompt is open. Version 3.2 keeps pane networking alive across a
+<code>terminal9-network</code> broker restart (for example while
+<code>apt install --reinstall terminal9</code> runs in a pane): a
+<code>bypass</code> queue verdict passes outbound traffic while the
+broker is down, and a per-pane reattach watcher re-registers the pane's
+approval gate with the new broker in place. These features have different trust boundaries; 
+plugins are not a security sandbox.</p>
+      </div>
       <div class="steps">
-        <article><p class="label">DIRECT DOWNLOAD</p><h3>Install the downloaded file</h3><p>After downloading the <a href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9_2.1_amd64.deb">amd64 installer</a>, run this in the folder containing it.</p><pre><code>sudo apt install ./terminal9_2.1_amd64.deb</code></pre></article>
+        <article><p class="label">NETWORK MODE COMMANDS</p><h3>Control approval per pane</h3><p>In
+ approval-gated panes, grants cover one exact protocol, numeric IP, and 
+port (TCP/UDP) in one pane; closing it revokes its grants. Run <code>terminal9-networkctl status</code> to check mode, <code>terminal9-networkctl disable</code> to stop prompts, or <code>terminal9-networkctl enable</code>
+ to restart approval with an empty allow list. Approvals and mode 
+changes require fresh sudo authentication; cached credentials and 
+passwordless sudo are refused. Regular-pane host loopback is exempt, and
+ Unix-domain sockets are outside this gate. While the broker is down
+ (for example mid-reinstall), outbound traffic passes unfiltered until
+ the pane's watcher re-attaches its gate; no traffic is silently
+ blackholed.</p></article>
+        <article><p class="label">SIGNED HELPER ENFORCEMENT</p><h3>Protect privileged helper integrity</h3><p>Before history unlock, the root helper checks its hash against <code>/usr/libexec/terminal9-network/manifest.sha256</code>. Enforcement is on by default. Use <code>9signed-status</code>, <code>9signed-on</code>, and <code>9signed-off</code>. Disabling enforcement is high risk and intended only for short recovery windows.</p></article>
+        <article><p class="label">HISTORY + SECRET FILTERING</p><h3>Encrypt saved commands, limit accidental leaks</h3><p>Each
+ Bash pane requires fresh sudo authentication for the AES-256-GCM 
+history vault; Esc keeps it locked and starts memory-only history. 
+Root-only keys rotate every 90 days. The broader filtering introduced in
+ 2.8.2 keeps matching credential-like commands out of saved history and 
+the authenticated pane's recall list, but still executes them. Filtering
+ is heuristic: it does not cover every secret, command output, or older 
+saved entries. Review those with <code>9history</code>; legacy history 
+stays plaintext until you explicitly migrate it. Encryption at rest does
+ not protect an unlocked, compromised session.</p></article>
+        <article><p class="label">RAM + SANDBOX ENTRY</p><h3>Authenticate before changing isolation</h3><p>Starting or reopening <code>9ram</code>, <code>9vm</code>, or <code>9sandbox</code> requires a fresh host sudo password check; passwordless sudo is rejected. <code>9sandbox</code>
+ shares the host kernel, hides host home and desktop sockets, and starts
+ offline; enabling networking requires host-side approval. Saved 
+workspace files persist on disk. <code>9ram</code> exposes host files 
+read-only and uses disposable writable memory layers, including package 
+installs. Regular RAM panes have networking on without destination 
+prompts; tmpfs can be swapped, and network or desktop-service effects 
+are not rolled back.</p></article>
+        <article><p class="label">ENCRYPTED VM STATE</p><h3>Protect disks and paused guests at rest</h3><p><code>9vm</code>
+ runs a Debian guest with its own kernel, QEMU NAT, and no 
+shared host directories or forwarded inbound ports; <code>9vm-gui</code>
+ adds an XFCE desktop session. VM overlays use QEMU
+ LUKS encryption; <code>9vmpause</code> stores authenticated 
+AES-GCM-encrypted RAM/device state and lists the guest as 
+<code>(paused)</code>. The root-owned 
+per-user key is released through sudo. Root access can unlock the data, 
+and losing the key makes it unrecoverable. Legacy plaintext disk backups
+ remain after conversion and need separate removal once the encrypted 
+copy is verified; use full-disk encryption against offline theft.</p></article>
+        <article><p class="label">TRUSTED PLUGINS / 2.8.3–2.8.8</p><h3>Know what plugin access means</h3><p>Bash
+ plugins run with the pane's permissions and isolation. Since 2.8.5, 
+native GTK plugins run inside Terminal9 with its full permissions: they 
+can access process memory or crash the host. ABI version and 
+descriptor-size checks skip incompatible modules, not malicious code. 
+Versions 2.8.6–2.8.7 integrate plugin menus and return control to the 
+parent pane when a plugin window closes. Load only trusted plugins; the 
+separate <code>9vm</code> guest does not load host Terminal9 plugins.</p></article>
+        <article><p class="label">PLUGIN LIFECYCLE / 2.8.8</p><h3>Review updates and registered cleanup</h3><p>After confirmation, updates to an active, persistently installed Bash plugin take effect in the current pane. The <code>delete plugins</code>
+ command displays the launcher and any native modules, helpers, 
+directories, or plugin-specific data listed in its cleanup manifest, 
+then requests confirmation before removal. Cleanup is also available for
+ orphaned manifests. Manifest entries must name items directly within 
+the user plugin or plugin-data directory, without referencing nested, 
+current, or parent directories. Symbolic links are removed without 
+following their targets. If no manifest exists, removal is limited to 
+the launcher. Copies in system directories or project checkouts, along 
+with external caches and downloads, are retained. Bash definitions 
+already loaded remain available until the pane closes; unloading native 
+modules requires a Terminal9 restart.</p></article>
+        <article><p class="label">PASTE + UI SAFETY</p><h3>Safer input handling</h3><p>Menu
+ paste, shortcuts, and middle-click reject the entire paste if it 
+contains escape, hidden control characters (except tab and newline), or 
+bidi formatting controls. Multiline confirmation defaults on and is 
+controlled by <code>9paste on|off|status</code>; the hidden-control 
+block always applies. Program-driven pane/tab titles, VTE hyperlinks, 
+and SIXEL graphics are disabled. These checks do not make commands safe;
+ an approved multiline paste may execute immediately, depending on the 
+foreground program.</p></article>
+      </div>
+    </section>
+    <section class="install wrap" aria-labelledby="commands-ref">
+      <div class="aside">
+        <p class="label"><i></i> 01C &nbsp;/&nbsp; COMMANDS</p>
+        <h2 id="commands-ref">Complete command reference.</h2>
+        <p>All shell commands currently shipped for Terminal9 3.9.35.</p>
+      </div>
+      <div class="steps">
+        <article><p class="label">CORE</p><h3>General commands</h3><pre><code>9help              Show all commands and shortcuts
+terminal9          Open a new Terminal9 window
+9ram               Restart this window in a disposable RAM-backed session
+9history           Browse [legacy]/[encrypted]; d delete, u undo, s save,
+                   c then y clear all
+9passwordx N       Cache sudo credentials for N minutes (stops prompting,
+                   including terminal9-networkctl)
+9passwordo         Turn 9passwordx off — drop cached sudo credentials now
+exit               Close the pane (last pane closes the window)</code></pre></article>
+        <article><p class="label">VIRTUAL MACHINE</p><h3>Debian VM lifecycle</h3><pre><code>9vm                Replace this pane with a headless Debian VM
+9vm-gui            Debian VM with an XFCE desktop in a QEMU window
+9save              Save the current VM disk by name
+9open              Select saved VM disk from a VM pane
+9vmopen            Open or resume a saved VM from any pane
+9vmpause / 9pause  Name (if needed), freeze encrypted state, exit to a shell
+9vmdelete          Permanently delete a saved VM disk</code></pre></article>
+        <article><p class="label">BASH PLUGINS</p><h3>Install and manage trusted scripts</h3><pre><code>plugin &lt;file.bash&gt;  Persist and load a plugin in this pane
+list plugins       Show plugins loaded in this pane
+delete plugins     Select a persistent user plugin to remove</code></pre></article>
+        <article><p class="label">PASTE + PRIVACY</p><h3>Input and pane privacy controls</h3><pre><code>9paste on|off|status       Multiline-paste confirmation
+9private on|off|status    Disable scrollback, mark pane private
+9clear                    Clear screen and scrollback</code></pre></article>
+        <article><p class="label">SANDBOX</p><h3>Sandbox shell, workspace save/open/delete, and network toggles</h3><p><code>9sandbox</code> replaces the current pane with a <strong>sandboxed</strong> shell backed by a host workspace. <code>9save</code> keeps the workspace under a name, <code>9open</code> reopens a saved sandbox in the pane, and <code>9delete</code> permanently removes a saved one. Use <code>9sandbox-net on</code> to request network access, <code>9sandbox-net off</code> to block it again immediately, and <code>9sandbox-net status</code> to check current sandbox network state. Inside the sandbox, <code>9apt</code> downloads .debs with dependencies and <code>9install</code> extracts them without root.</p><pre><code>9sandbox
+9save
+9open
+9delete
+9sandbox-net on|off|status
+9apt pkg [pkg...]        Download .debs + deps to /work/share/apt
+9install [-o DIR] file.deb</code></pre></article>
+        <article><p class="label">NETNS</p><h3>Pane network namespace</h3><p><code>9netns</code> moves the pane into its own network namespace (pasta); <code>9netns off</code> returns it to the host network.</p><pre><code>9netns
+9netns off</code></pre></article>
+        <article><p class="label">NETWORK APPROVAL</p><h3>Per-pane approval mode (broker required)</h3><pre><code>terminal9-networkctl status     Show approval mode
+terminal9-networkctl disable    Stop asking in this pane (sudo)
+terminal9-networkctl enable     Require approval again (sudo)
+9gui &lt;cmd&gt;                    Run outside the pane's network cgroup</code></pre></article>
+        <article><p class="label">SIGNED HELPER POLICY</p><h3>Privileged-helper signature enforcement</h3><pre><code>9signed-status    Show enforcement state
+9signed-on         Enable enforcement (sudo)
+9signed-off        Disable enforcement (sudo, recovery only)</code></pre></article>
+        <article><p class="label">DEBIAN COMMAND WRAPPERS</p><h3>Query packages and wrap output</h3><pre><code>command | wrap              Word-wrap command output
+apt search|show|list|policy Format interactive package queries
+apt-cache search|show|showpkg|policy  Format interactive cache queries
+dpkg -l / --list            Format package listings</code></pre></article>
+        <article><p class="label">DEBIAN PACKAGE HELPERS</p><h3>Fetch and extract .deb archives</h3><pre><code>dpkg-deb -x file.deb dir   Extract package contents without installing
+# inside a sandbox:
+9apt pkg [pkg...]         Download .debs + dependencies to /work/share/apt
+9install [-o DIR] file.deb   Extract a .deb into /work without root</code></pre></article>
+        <article><p class="label">KEYBOARD SHORTCUTS</p><h3>Window and pane keys</h3><pre><code>Ctrl+Shift+T   New tab              Ctrl+Shift+W   Close pane
+Ctrl+Shift+Q   Quit window         Ctrl+Shift+O   Split side by side (left/right)
+Ctrl+Shift+E   Split top/bottom    Alt+Arrow      Move focus between panes
+Ctrl+Shift+C   Copy                Ctrl+Shift+V   Paste
+Ctrl+Shift+B   Close spawned windows   Ctrl+Shift+N  Close other windows
+Ctrl+Alt+N     New window          Ctrl+Shift+P   Preferences
+Ctrl+plus/-/0  Zoom in/out/reset   Shift+Arrow    Select text
+Right Arrow    Accept one suggested history character
+F11             Fullscreen          F12            Roll up to titlebar</code></pre></article>
+      </div>
+    </section>
+    <section id="plugins" class="install wrap" aria-labelledby="plugins-title">
+      <div class="aside">
+        <p class="label"><i></i> 01D &nbsp;/&nbsp; PLUGINS</p>
+        <h2 id="plugins-title">Extend Terminal9.</h2>
+        <p>Terminal9 supports trusted Bash scripts and native GTK 
+plugins. Native plugins use the versioned ABI introduced in 2.8.5 to 
+provide a complete workspace, change the titlebar text, and add menu 
+items and shortcuts. Bash plugins can customize the shell prompt, 
+including its text color. Anyone can build a native plugin by following 
+the <a href="https://terminal9.neocities.org/abi.html">Native Plugin ABI guide ↗</a>.</p>
+      </div>
+      <div class="steps">
+        <p class="label">RECOMMENDED INSTALL</p>
+        <h2>Add the APT repository.</h2>
+        <p>Three commands register the signed 0hex01 repository. Terminal9 and every plugin below install and update through <code>apt</code> — <code>apt search 0hex01</code> lists them all.</p>
         <article><p class="label">STABLE SOURCE &nbsp;/&nbsp; 01</p><h3>Add the repository key</h3><p>On Debian with <code>curl</code> and <code>sudo</code>, save the public key to a dedicated keyring.</p>
           <pre><code>sudo install -d -m 0755 /etc/apt/keyrings
 sudo curl -fsSL https://0hex01.github.io/0hex01-apt-repo/0hex01.gpg \
@@ -56,11 +330,284 @@ sudo chmod 0644 /etc/apt/keyrings/0hex01.gpg</code></pre></article>
   | sudo tee /etc/apt/sources.list.d/0hex01.list &gt;/dev/null</code></pre></article>
         <article><p class="label">STABLE SOURCE &nbsp;/&nbsp; 03</p><h3>Refresh, install, launch.</h3>
           <pre><code>sudo apt update &amp;&amp; sudo apt install terminal9
+apt search 0hex01
+sudo apt install terminal9
 terminal9</code></pre></article>
+        <article><p class="label">DEFAULT TERMINAL</p><h3>Make Terminal9 the Ctrl+Alt+T default</h3><p>Registers Terminal9 as the system's <code>x-terminal-emulator</code> — the emulator Debian launches when you press <code>Ctrl+Alt+T</code> or pick "Terminal" anywhere. Takes effect immediately; press <code>Ctrl+Alt+T</code> to confirm it opens Terminal9 instead of the stock terminal.</p>
+          <pre><code>sudo update-alternatives --install \
+  /usr/bin/x-terminal-emulator x-terminal-emulator \
+  /usr/bin/terminal9 60
+sudo update-alternatives --set \
+  x-terminal-emulator /usr/bin/terminal9</code></pre></article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>9lab — Script Laboratory 1.7.14</h3>
+          <p>The 9lab script security and testing laboratory: 41
+<code>9*</code> commands that statically dissect a script — malicious
+patterns, obfuscation, credential access, persistence, payloads — then
+run it in a disposable bubblewrap environment (no network, no host home)
+to show every attempted write, exec and connection. A digital canary
+seeds fake SSH keys and credentials to catch looters.</p>
+          <p><code>9full</code>/<code>9test</code> open a native GTK report
+window with headline scores, a colored severity gauge per command, and
+every threat with its line number, explanation and code. Python stdlib
+only — runs in the Kodachi guest. Requires Terminal9 3.1.</p>
+          <p><a href="9lab.html">9lab overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/9lab-1.7.14">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-9lab-plugin_1.7.14-1_amd64.deb" download>Download terminal9-9lab-plugin_1.7.14-1_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-9lab-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-9lab-plugin_1.7.14-1_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-9lab-plugin_1.7.14-1_amd64.deb</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/terminal9-9lab-plugin</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/terminal9-9lab-plugin/9lab.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Run <code>9lab</code> first in each Terminal9 pane. Enter your sudo password to load the commands. When you see <code>9lab loaded</code>, use <code>9help</code> to list the commands.</p>
+          <p>Run the full battery on a script:</p>
+          <pre><code>9full suspect.sh   # every analyzer + GTK report window
+9ghost suspect.sh  # disposable run, host untouched
+9canary suspect.sh # fake credentials catch looters</code></pre>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>Kodachi plugin 1.7.1</h3>
+          <p>We are proud to announce the Kodachi plugin — a secure way to
+test and run scripts and programs. Kodachi Linux is one of, if not the
+best, security-focused distributions available.</p>
+          <p>Boot the official Kodachi OS XFCE live ISO in QEMU, straight from
+a Terminal9 pane — a privacy-hardened live system as a serial console in the
+pane or the full desktop in a side-by-side window, with LUKS-encrypted saved
+workspaces. Requires Terminal9 3.1.</p>
+          <p><a href="kodachi.html">Kodachi plugin overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/9vm-kodachi-1.7.1-plugin">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-kodachi-plugin_1.7.1-2_amd64.deb" download>Download terminal9-kodachi-plugin_1.7.1-2_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-kodachi-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-kodachi-plugin_1.7.1-2_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-kodachi-plugin_1.7.1-2_amd64.deb</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/kodachi-plugin</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/kodachi-plugin/9vm-kodachi.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Before launching, download the Kodachi OS XFCE ISO from the
+<a href="https://kodachi.cloud/downloads/">Kodachi downloads page</a>
+(<a href="https://kodachi.cloud/downloads/download.php?f=xfce-iso">direct link</a>)
+and copy the .iso into:</p>
+          <pre><code>~/.local/share/terminal9/9vm-kodachi/iso/</code></pre>
+          <p>Verify the ISO — SHA-512 must be
+<code>5d4874e88fdcb740a12b0023fefe4d4f90c185bae5ed86940e7afc0b80c513e3f7696a15237628bdaf3309636c4c5bc2a5acd168e777fa1d2736813a84b10518</code>.
+Then launch the guest:</p>
+          <pre><code>9vm-kodachi       # serial console in the pane
+9vm-kodachi gui   # XFCE desktop in a window</code></pre>
+          <p>Kodachi OS is created by Warith Al Maawali — <a href="https://kodachi.cloud">kodachi.cloud ↗</a>. Special thanks for the permission to offer it as a plugin.</p>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>CLIentWeb 2.16 / Chromium</h3>
+          <p>CLIentWeb adds a Chromium-powered browser workspace to 
+Terminal9 and takes over the full content area while Terminal9 retains 
+its titlebar and window controls. The plugin repository includes build 
+and runtime requirements.</p>
+          <p><a href="clientweb.html">CLIentWeb 2.16 overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/clientweb_terminal9_plugin-2.16">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-clientweb-plugin_2.16-3_amd64.deb" download>Download terminal9-clientweb-plugin_2.16-3_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9 and fetches the CEF browser runtime on first install:</p>
+          <pre><code>sudo apt install terminal9-clientweb-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-clientweb-plugin_2.16-3_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-clientweb-plugin_2.16-3_amd64.deb</code></pre>
+          <p>Or fetch it with npm (includes the Chromium runtime):</p>
+          <pre><code>npm i @0hex01/clientweb</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/clientweb/clientweb-2.16-terminal9.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Run the plugin:</p>
+          <pre><code>clientweb</code></pre>
+          <p>The 191 MiB download includes the Chromium 156 runtime for Linux x86-64.</p>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>ssh-terminal9-plugin 1.11</h3>
+          <p>A PuTTY-style terminal client for Terminal9 — the real
+configuration-box layout with a category tree, saved sessions, and
+backends for SSH, Telnet, Raw, Serial, Rlogin and SUPDUP. The Terminal9
+pane stays on top; session tabs embed below. Pane commands run as
+<code>ssh open</code>/<code>set</code>/<code>load</code>/<code>send</code>
+…; <code>command ssh</code> stays real OpenSSH.</p>
+          <p><a href="ssh.html">ssh-terminal9 overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/ssh-terminal9-plugin-1.11">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-ssh-plugin_1.11-2_amd64.deb" download>Download terminal9-ssh-plugin_1.11-2_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-ssh-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-ssh-plugin_1.11-2_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-ssh-plugin_1.11-2_amd64.deb</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/ssh-terminal9-plugin</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/ssh-terminal9-plugin/ssh-terminal9.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Open the plugin window:</p>
+          <pre><code>sshterm</code></pre>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>putty-terminal9-plugin 1.12</h3>
+          <p>The real PuTTY, embedded in Terminal9 — the genuine PuTTY
+Configuration box and session engine rendered into plugin tabs, with
+<code>putty save</code>/<code>load</code>/<code>open</code> commands driving real
+saved sessions from the control pane.</p>
+          <p><a href="putty.html">putty-terminal9 overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/putty-terminal9-plugin-1.12">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-putty-plugin_1.12-2_amd64.deb" download>Download terminal9-putty-plugin_1.12-2_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-putty-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-putty-plugin_1.12-2_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-putty-plugin_1.12-2_amd64.deb</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/putty-terminal9-plugin</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/putty-terminal9-plugin/putty-terminal9.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Open the plugin window:</p>
+          <pre><code>putty</code></pre>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>9Container plugin 1.16</h3>
+          <p>Run any container distro inside a Terminal9 pane — 41 curated
+images from the menu (alpine, debian, ubuntu, fedora, kali, archlinux, nixos,
+gentoo, void, rocky, almalinux, centos, amazonlinux, opensuse,
+tumbleweed, mageia, openmandriva, photon, clearlinux, chimera, rhel9, wolfi,
+slackware, salix, slitaz, devuan, artix, deepin, cachyos, manjaro, tinycore,
+openkylin, anduinos, ultramarine, vanilla, parrot, blackarch, busybox, pwsh)
+or any registry image directly. The pane stays broker-registered, so
+<code>9private</code>, <code>9netns</code>, <code>9sandbox-net</code> and the
+other <code>9*</code> commands keep working <em>inside</em> the container via
+a static helper — the same model as the <code>9vm</code> panes, for
+containers.</p>
+          <p>GUI apps forward to the host display (X11 + Wayland sockets),
+the banner's host path is a Ctrl+Click <code>file://</code> link to the file
+manager, and <code>9container save / open / delete</code> snapshot a running
+container to a reusable local image. Works with rootless podman or docker,
+with bind-mounts, scratch dirs, private panes and dedicated container
+windows. Requires Terminal9 3.9.30+.</p>
+          <p><a href="9container.html">9Container plugin overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/9container-1.16-plugin">View on GitHub ↗</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-9container-plugin</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/9container-plugin</code></pre>
+          <p>Open the distro menu:</p>
+          <pre><code>9container</code></pre>
+        </article>
+        <article>
+          <p class="label">NATIVE WINDOW PLUGIN</p>
+          <h3>9Eval plugin 1.2.9</h3>
+          <p>How well-built is this code? 9eval scores any project or file
+across five axes — Functionality, Security, Performance, Code Quality and
+Error Handling — with every finding traced to a file and line.</p>
+          <p>Understands Python, Bash, C/C++, JS/TS, Go, Rust and
+Dockerfiles; runs what it can in a bubblewrap sandbox and can benchmark
+real runtimes. <code>9eview</code> opens a native GTK report window with
+score bars and a findings table. Requires Terminal9 3.1.</p>
+          <p><a href="9eval.html">9Eval plugin overview</a> &nbsp;·&nbsp; <a href="https://github.com/0hex01/9eval-1.2.9">View on GitHub ↗</a></p>
+          <p><a class="cta" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-9eval-plugin_1.2.9-2_amd64.deb" download>Download terminal9-9eval-plugin_1.2.9-2_amd64.deb</a></p>
+          <p>Install it from the 0hex01 repository (setup above) — <code>apt search 0hex01</code> lists it — no <code>plugin</code> command needed, the package installs itself into Terminal9:</p>
+          <pre><code>sudo apt install terminal9-9eval-plugin</code></pre>
+          <p>Or download the .deb into Downloads:</p>
+<pre><code>wget -P ~/Downloads https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/terminal9-9eval-plugin_1.2.9-2_amd64.deb</code></pre>
+<p>Install it:</p>
+          <pre><code>cd "$HOME/Downloads" &amp;&amp;
+sudo apt install ./terminal9-9eval-plugin_1.2.9-2_amd64.deb</code></pre>
+          <p>Or fetch it with npm:</p>
+          <pre><code>npm i @0hex01/9eval-plugin</code></pre>
+          <p>The bundle is stored inside the installed package. Install the plugin in a Terminal9 pane:</p>
+          <pre><code>sudo -k &amp;&amp; plugin "$(npm root)/@0hex01/9eval-plugin/9eval.bash"</code></pre>
+          <p>Confirm with <code>y</code> and enter your sudo password when prompted.</p>
+          <p>Score the current project or open the report window:</p>
+          <pre><code>9score .
+9eview .</code></pre>
+        </article>
+        <article>
+          <p class="label">PLUGIN EXAMPLES</p>
+          <h3>Start from a trusted example</h3>
+          <p>The Terminal9 source repository includes a Bash plugin example, a native GTK plugin example, and the plugin ABI documentation.</p>
+          <p><a href="https://github.com/0hex01/terminal9-3.9.35/tree/main/plugins">Browse Terminal9 plugin examples ↗</a></p>
+        </article>
+      </div>
+    </section>
+    <section id="install" class="install wrap">
+      <div class="aside"><p class="label"><i></i> 02 &nbsp;/&nbsp; INSTALLATION</p><h2>Get Terminal9.</h2><p>Choose the standalone Debian package for a one-off install, or add the signed <strong>stable</strong> source to receive updates through APT.</p><a class="quiet" href="https://github.com/0hex01/terminal9-3.9.35">Open the public maintainer repository ↗</a></div>
+      <div class="steps">
+        <article><p class="label">DIRECT DOWNLOAD</p><h3>Install the downloaded file</h3><p>After downloading the <a href="https://drive.proton.me/urls/H4PBJPZ1C8#7sP0WgR3yzdZ">terminal9_3.9.35_amd64.deb installer</a>, run this in the folder containing it.</p><p class="file-hash">SHA-256: <code>2e51cfe10ce6a56fa5072006d8365f5d55855465522af21ecb86b73de4b473ad</code></p><pre><code>sudo apt install ./terminal9_3.9.35_amd64.deb</code></pre></article>
+        <article><p class="label">NPM PACKAGE</p><h3>Fetch the .deb with npm</h3><p>Install the Terminal9 package:</p><pre><code>npm i @0hex01/terminal9</code></pre><p>The Debian installer is stored inside the installed package. Install it with:</p><pre><code>sudo apt install "$(npm root)/@0hex01/terminal9/terminal9_3.9.35_amd64.deb"</code></pre></article>
+      </div>
+    </section>
+    <section class="donate wrap" aria-labelledby="donate-bottom-title">
+      <div>
+        <p class="label"><i></i> 03 &nbsp;/&nbsp; SUPPORT</p>
+        <h2 id="donate-bottom-title">Enjoy Terminal9? Please donate.</h2>
+        <p>If Terminal9 is useful to you, a Bitcoin donation helps support its continued development.</p>
+      </div>
+      <div class="donate-options">
+        <div class="donate-wallet">
+          <span class="label">BITCOIN &nbsp;/&nbsp; BTC</span>
+          <code>bc1q86e50prkssukfw5vdx9zeaj0pl6pwvgmkz7tka</code>
+        </div>
+        <a class="donate-paypal" href="https://www.paypal.com/ncp/payment/NNH3KJNT4Q7BA" target="_blank" rel="noopener noreferrer">Donate with PayPal ↗</a>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Terminal9 &nbsp;/&nbsp; Created by 0hex01</span><a href="#top">Back to top &#8593;</a></footer>
+  <footer class="wrap"><span>Terminal9 &nbsp;/&nbsp; Created by 0hex01 &nbsp;·&nbsp; <a href="mailto:0hex01@primarymail.org">0hex01@primarymail.org</a> &nbsp;·&nbsp; <a href="https://discord.gg/dGdP4sAu2" target="_blank" rel="noopener noreferrer">Connect on Discord ↗</a></span><a href="#top">Back to top ↑</a></footer>
   <div id="notice" role="status" aria-live="polite"></div>
-</body>
-</html>
+
+  <script>
+  // Terminal9 local site counters — data for dashboard.html
+  (function () {
+    var KEY = 't9stats';
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+      catch (e) { return {}; }
+    }
+    function save(s) {
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    }
+    function labelFor(a) {
+      var h = a.getAttribute('href') || '';
+      try { h = new URL(h, location.href).href; } catch (e) {}
+      return h.replace(/^https?:\/\//, '').replace(/^www\./, '')
+        .replace(/\/$/, '').slice(0, 80);
+    }
+    var s = load();
+    s.indexVisits = (s.indexVisits || 0) + 1;
+    s.lastEvent = 'index visit @ ' + new Date().toISOString().slice(0, 19);
+    save(s);
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var st = load();
+      st.links = st.links || {};
+      var lbl = labelFor(a);
+      st.links[lbl] = (st.links[lbl] || 0) + 1;
+      var h = (a.getAttribute('href') || '').toLowerCase();
+      var dl = /\.deb($|[?#])|drive\.proton|npmjs\.com|npm\.?install|\bnpm\b/.test(h) ||
+               /\.deb($|[?#])/.test(lbl.toLowerCase());
+      if (dl) { st.downloads = (st.downloads || 0) + 1; }
+      st.lastEvent = 'click: ' + lbl + ' @ ' + new Date().toISOString().slice(0, 19);
+      save(st);
+    }, true);
+  })();
+  </script>
+
+<protonpass-root-abe0 data-protonpass-role="root" data-protonpass-theme="os"></protonpass-root-abe0></body></html>
